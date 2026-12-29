@@ -190,24 +190,20 @@ st.markdown("""
     div[data-baseweb="select"] svg {
         fill: #0A362C !important;
     }
-
-    /* Etiquetas (tags/chips) selecionadas dentro do multiselect */
+    
+    /* Etiquetas (tags/chips) com fundo verde escuro e texto branco */
     span[data-baseweb="tag"] {
-        background-color: #D1FAE5 !important;
-        color: #064E3B !important;
-        border: 1px solid #0A362C !important;
+        background-color: #0A362C !important;
+        color: #FFFFFF !important;
         font-weight: 600 !important;
     }
-
-    /* Texto dentro da etiqueta */
     span[data-baseweb="tag"] span {
-        color: #064E3B !important;
+        color: #FFFFFF !important;
     }
-
-    /* Ícone "x" de remover a opção selecionada */
     span[data-baseweb="tag"] svg {
-        fill: #064E3B !important;
+        fill: #FFFFFF !important;
     }
+   
 </style>
 """, unsafe_allow_html=True)
 
