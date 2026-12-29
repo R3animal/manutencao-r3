@@ -71,8 +71,9 @@ st.markdown("""
         max-width: 1280px;
     }
 
-    h1, h2, h3, h4, p, span, label, div, li {
+    h1, h2, h3, h4, p, label, li {
         color: #082921;
+    }
     }
     [data-testid="stWidgetLabel"] p,
     [data-testid="stWidgetLabel"] label {
@@ -191,22 +192,14 @@ st.markdown("""
         fill: #0A362C !important;
     }
     
-    /* Etiquetas selecionadas do st.multiselect (alta prioridade) */
-    .stApp div[data-baseweb="select"] span[data-baseweb="tag"],
-    .stApp div[data-baseweb="select"] div[data-baseweb="tag"] {
-        background-color: #D1FAE5 !important;
-        border: 1px solid #0A362C !important;
+  /* Força texto branco e legível dentro das caixinhas selecionadas do multiselect */
+    [data-baseweb="tag"] {
+        background-color: #0A362C !important;
     }
-    .stApp div[data-baseweb="select"] span[data-baseweb="tag"] span,
-    .stApp div[data-baseweb="select"] span[data-baseweb="tag"] div,
-    .stApp div[data-baseweb="select"] div[data-baseweb="tag"] span {
-        color: #064E3B !important;
-        font-weight: 600 !important;
-    }
-    .stApp div[data-baseweb="select"] span[data-baseweb="tag"] svg,
-    .stApp div[data-baseweb="select"] div[data-baseweb="tag"] svg {
-        fill: #064E3B !important;
-        color: #064E3B !important;
+    [data-baseweb="tag"] * {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
+    
     }
    
 </style>
