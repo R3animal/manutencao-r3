@@ -360,9 +360,9 @@ with aba_novo:
         c1, c2 = st.columns(2)
         with c1:
             equipamento = st.text_input("Nome do Equipamento *")
-            patrimonio = st.text_input("Número de Patrimônio / Série *")
+            patrimonio = st.text_input("Número de Patrimônio / Série")
         with c2:
-            setor_sel = st.selectbox("Localização / Setor *", SETORES_OPCOES)
+            setor_sel = st.selectbox("Localização / Setor", SETORES_OPCOES)
             setor_outro = st.text_input("Se selecionou 'Outro', especifique o setor:")
 
         st.markdown("### 2. Diagnóstico de Falha")
@@ -370,15 +370,15 @@ with aba_novo:
         defeito = st.text_area("Descrição Detalhada do Defeito *", height=90)
         d1, d2 = st.columns(2)
         with d1:
-            data_deteccao = st.date_input("Data em que o problema foi detectado *", value=date.today())
+            data_deteccao = st.date_input("Data em que o problema foi detectado", value=date.today())
         with d2:
-            hora_deteccao = st.time_input("Horário *", value=datetime.now().time().replace(second=0, microsecond=0))
+            hora_deteccao = st.time_input("Horário", value=datetime.now().time().replace(second=0, microsecond=0))
 
         st.markdown("### 3. Plano de Recuperação")
-        acoes_sel = st.multiselect("Ação Necessária Sugerida *", ACOES_OPCOES)
+        acoes_sel = st.multiselect("Ação Necessária Sugerida", ACOES_OPCOES)
         acao_outro = st.text_input("Se selecionou 'Outro' na ação, especifique:")
         prioridade = st.radio(
-            "Prioridade de Execução * (1 = Baixa Prioridade | 5 = Crítica/Urgente)",
+            "Prioridade de Execução (1 = Baixa Prioridade | 5 = Crítica/Urgente)",
             options=["1", "2", "3", "4", "5"],
             horizontal=True,
             index=2
