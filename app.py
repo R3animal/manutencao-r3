@@ -191,17 +191,22 @@ st.markdown("""
         fill: #0A362C !important;
     }
     
-    /* Etiquetas (tags/chips) com fundo verde escuro e texto branco */
-    span[data-baseweb="tag"] {
-        background-color: #0A362C !important;
-        color: #FFFFFF !important;
+    /* Etiquetas selecionadas do st.multiselect (alta prioridade) */
+    .stApp div[data-baseweb="select"] span[data-baseweb="tag"],
+    .stApp div[data-baseweb="select"] div[data-baseweb="tag"] {
+        background-color: #D1FAE5 !important;
+        border: 1px solid #0A362C !important;
+    }
+    .stApp div[data-baseweb="select"] span[data-baseweb="tag"] span,
+    .stApp div[data-baseweb="select"] span[data-baseweb="tag"] div,
+    .stApp div[data-baseweb="select"] div[data-baseweb="tag"] span {
+        color: #064E3B !important;
         font-weight: 600 !important;
     }
-    span[data-baseweb="tag"] span {
-        color: #FFFFFF !important;
-    }
-    span[data-baseweb="tag"] svg {
-        fill: #FFFFFF !important;
+    .stApp div[data-baseweb="select"] span[data-baseweb="tag"] svg,
+    .stApp div[data-baseweb="select"] div[data-baseweb="tag"] svg {
+        fill: #064E3B !important;
+        color: #064E3B !important;
     }
    
 </style>
@@ -389,7 +394,9 @@ with aba_novo:
             hora_deteccao = st.time_input("Horário", value=datetime.now().time().replace(second=0, microsecond=0))
 
         st.markdown("### 3. Plano de Recuperação")
-        acoes_sel = st.multiselect("Ação Necessária Sugerida", ACOES_OPCOES)
+        st.markdown("**Ação Necessária Sugerida**")
+        acoes_sel = [opcao for opcao in ACOES_OPCOES if st.checkbox(opcao, key=f"acao_{opcao}")]
+        
         acao_outro = st.text_input("Se selecionou 'Outro' na ação, especifique:")
         prioridade = st.radio(
             "Prioridade de Execução (1 = Baixa Prioridade | 5 = Crítica/Urgente)",
