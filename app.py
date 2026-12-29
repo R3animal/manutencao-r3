@@ -394,8 +394,7 @@ with aba_novo:
             hora_deteccao = st.time_input("Horário", value=datetime.now().time().replace(second=0, microsecond=0))
 
         st.markdown("### 3. Plano de Recuperação")
-        st.markdown("**Ação Necessária Sugerida**")
-        acoes_sel = [opcao for opcao in ACOES_OPCOES if st.checkbox(opcao, key=f"acao_{opcao}")]
+        acoes_sel = st.multiselect("Ação Necessária Sugerida", ACOES_OPCOES)
         
         acao_outro = st.text_input("Se selecionou 'Outro' na ação, especifique:")
         prioridade = st.radio(
