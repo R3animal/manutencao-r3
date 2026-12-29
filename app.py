@@ -396,7 +396,7 @@ with aba_novo:
             horizontal=True,
             index=2
         )
-        solicitante_obs = st.text_input("Solicitante / Observação: *")
+        solicitante_obs = st.text_input("Solicitante / Observação:")
 
         enviado = st.form_submit_button("Registrar Solicitação de Manutenção")
 
